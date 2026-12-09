@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-195956-1E79-CapelaCeleriChavesModiClassicalMarkovMonogamy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and consider a classical Markov chain $X_n\\to\\cdots\\to X_1\\to Y_1\\to\\cdots\\to Y_n$ in which every variable takes values in a finite alphabet. For every bijection $f:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$, prove that\n$$\\sum_{i=1}^n I(X_i:Y_i)\\ge \\sum_{i=1}^n I(X_i:Y_{f(i)}).$$\nHere $I(U:V)=H(U)+H(V)-H(U,V)$ is Shannon mutual information for the pair marginal of the common chain law. The Lean target also includes $n=0$, with both sums empty.",
+          "title": "Classical Markov monogamy inequalities for finite alphabets (Conjecture 1)",
+          "value": "The inequality gives a necessary condition for a finite process to be Markovian. It says that the ordered pairing across a channel and its pre- and post-processing stages maximizes total pairwise mutual information over all bijective pairings."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$，考虑经典马尔可夫链 $X_n\\to\\cdots\\to X_1\\to Y_1\\to\\cdots\\to Y_n$，其中每个变量都取值于某个有限字母表。证明对任意双射 $f:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$，都有\n$$\\sum_{i=1}^n I(X_i:Y_i)\\ge \\sum_{i=1}^n I(X_i:Y_{f(i)}).$$\n这里 $I(U:V)=H(U)+H(V)-H(U,V)$ 是同一条链的二元边缘分布的香农互信息。Lean 目标也包含 $n=0$ 的情形，此时两边都是空和。",
+          "title": "有限字母表上的经典马尔可夫单配性不等式（猜想 1）",
+          "value": "该不等式给出有限随机过程具有马尔可夫性的一项必要条件。在信道及其前后处理各阶段之间，按原顺序配对可在所有双射配对中使成对互信息之和最大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matheus Capela",
+          "Lucas C. Céleri",
+          "Rafael Chaves",
+          "Kavan Modi"
+        ],
+        "locator": "Section II, PDF p. 2, Conjecture 1 and equation (6). Equation (2) gives the Markov condition, and the paragraph after equation (6) reports checks through n = 4.",
+        "path": "README.md",
+        "prior_credit": "Capela, Céleri, Chaves and Modi state the conjecture and report checks through n = 4 in the cited version. They describe it as a generalization of the conjecture in their 2020 paper, cited there as reference [11]. The fixed TrureTuring theorem proves the finite-alphabet statement for arbitrary chain length and permutation.",
+        "revision": "2a02cbcd76a7297d60b8c1bfb58d28ec8415a042",
+        "sha256": "b8efb2dd45c4600aec445b17420518237826abc850678321de78661397b5e1d8"
+      },
+      "state": "preparing",
+      "target_digest": "7e819bec4e15629660f29bf7daa59f8776e1e41daf6ba11f5097f4058a56b24f"
+    }
+  }
 }
