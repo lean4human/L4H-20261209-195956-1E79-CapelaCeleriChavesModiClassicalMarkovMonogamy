@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 the chain contains exactly two positions and a single transition. At n = 0 both sums are empty.",
+      "clause": "chain-domain-and-order",
+      "conclusion": "The sums follow the displayed chain order. For a Lean index i, n - 1 - i.val is X_(i.val+1) and n + i.val is Y_(i.val+1).",
+      "definitions": "At positive n the first n positions carry X_n through X_1 and the last n positions carry Y_1 through Y_n. Each position can have a distinct alphabet.",
+      "dependencies": "The finite alphabet instances supply the coordinate sums, and Fin n gives the correspondence between zero-based Lean and one-based paper indices.",
+      "hypotheses": "The target assumes a common normalized initial law and stochastic in-chain transitions to enforce the source Markov condition.",
+      "nonvacuity": "A one-element alphabet at each position with initial mass and each transition entry equal to one gives valid inputs for every n.",
+      "quantifiers": "For every natural n the type family provides a finite alphabet at each natural-number position, including each of the first 2n positions.",
+      "scope_and_credit": "Conjecture 1 is stated in the discrete setting of Section II. The registered domain explicitly takes the finite-alphabet reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero atom mass is admissible. When the first alphabet is empty, its empty sum cannot equal one, so it cannot carry a valid initial law.",
+      "clause": "initial-law",
+      "conclusion": "The same p is used in both sums, so each pair information is computed under a common process law.",
+      "definitions": "The function p is the initial marginal of the source joint process and is the input to every marginal propagation in the target.",
+      "dependencies": "Fintype on the first alphabet defines its finite total, and forward propagation uses the same initial mass at every position.",
+      "hypotheses": "The source probability-law assumption gives pointwise nonnegativity and total mass one. Lean states both as the first antecedent.",
+      "nonvacuity": "For a nonempty first alphabet a point mass supplies a positive total of one even when all other atoms have mass zero.",
+      "quantifiers": "For every alphabet family, p assigns a real mass to each element of the first alphabet and is quantified once for the entire chain.",
+      "scope_and_credit": "This is the initial factor in the finite Markov representation of the source distribution, with free choice of the law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero-mass state choose any stochastic conditional row. At n = 0 no step satisfies t + 1 < 2n, so the row condition is vacuous.",
+      "clause": "stochastic-transitions",
+      "conclusion": "The initial mass and these rows give a single Markov law. The pair probabilities used on both sides are its marginals.",
+      "definitions": "For position t the matrix k t maps from the alphabet at t to the alphabet at t + 1 and supplies next-state conditional probabilities.",
+      "dependencies": "The product factorization follows from Eq. (2) and the probability chain rule on positive histories. Zero histories have zero product.",
+      "hypotheses": "For t + 1 < 2n all entries of the step are nonnegative and every row has sum one. Positive mass on every state and identical rows across steps are unnecessary.",
+      "nonvacuity": "One-point alphabets with row entry one meet the hypothesis at every step, including every step of an arbitrarily long chain.",
+      "quantifiers": "One family k is quantified for the whole chain. Each in-chain step and each source state is covered by the corresponding row condition.",
+      "scope_and_credit": "The finite chain uses steps 0 through 2n - 2 at positive n. The infinite Lean family provides indices past the chain without entering either sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = t the Kronecker delta is the transition. A composite spanning a single step uses just the transition at s.",
+      "clause": "composed-transition",
+      "conclusion": "The composite is the transition over the half-open interval from s inclusive to t exclusive, as required for the pair and marginal laws.",
+      "definitions": "Nat.leRecOn starts at the identity matrix at s and appends one step by summing over the intervening alphabet.",
+      "dependencies": "The dependent finite types and the inequality s ≤ t allow multiplication across successive alphabets using finite sums.",
+      "hypotheses": "For each step used inside the chain, the same stochasticity condition supplies nonnegative entries and normalized rows.",
+      "nonvacuity": "Every chain supplies the identity composite, and for a positive chain length it also supplies a composite crossing from X_1 to Y_1.",
+      "quantifiers": "For any ordered pair of positions s ≤ t, the composite acts on every source and destination state of their respective finite alphabets.",
+      "scope_and_credit": "Matrix multiplication expresses the iterated finite conditional law from the paper Markov property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 0 the initial composite is the identity, yielding p. At s = t the identity gives a joint law supported on equal coordinate values.",
+      "clause": "marginal-and-pair-law",
+      "conclusion": "Summation over the other positions of the common Markov law produces exactly the two-coordinate mass used in each mutual information summand.",
+      "definitions": "The sum defining mixture is propagation of p by the composite from position zero. The product in mixtureJoint multiplies the resulting mass by the composite row from s.",
+      "dependencies": "The source conditional-probability factorization and finite summation give the propagation and the pair marginal with fixed endpoint states.",
+      "hypotheses": "Nonnegative normalization of p and stochasticity of the composite rows ensure that both the marginal and pair laws are nonnegative of total mass one.",
+      "nonvacuity": "A normalized point mass followed along deterministic rows yields a normalized pair law, with zero-probability atoms allowed.",
+      "quantifiers": "The marginal formula holds for each state at s, and the pair formula applies to every ordered pair of relevant positions and every pair of their states.",
+      "scope_and_credit": "The formulas are the finite-alphabet realization of the joint law of Eq. (1) satisfying Eq. (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero joint atom contributes zero in the finite sum. The logarithm quotient therefore agrees with the Shannon sum over the support.",
+      "clause": "shannon-mutual-information",
+      "conclusion": "Both sides compare the same Shannon mutual information. Changing from nats to another logarithm base greater than one scales both sums by the same positive constant.",
+      "definitions": "The Lean expression is the KL divergence with denominator equal to the product of its two marginal masses. Expanding the logarithm on the support yields the displayed Shannon entropy combination.",
+      "dependencies": "Real.log fixes natural logarithms. The two finite sums in its denominator are the row and column marginals of the joint mass.",
+      "hypotheses": "The joint law is nonnegative and normalized. A positive joint atom implies positive mass in both associated marginals.",
+      "nonvacuity": "A deterministic pair with unit mass at one atom is an admissible case, with both entropy and divergence expressions equal to zero.",
+      "quantifiers": "For each selected pair the target sums over every atom of the finite Cartesian product of its source and destination alphabets.",
+      "scope_and_credit": "The source definition is classical Shannon mutual information, as required by Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity bijection gives equality at any length and is the unique bijection at n = 1. At n = 0 the empty permutation gives empty totals.",
+      "clause": "all-bijections-and-inequality",
+      "conclusion": "Lean writes the permuted total ≤ the diagonal total, exactly the direction of the paper with diagonal ≥ permuted.",
+      "definitions": "In each summand i determines the earlier variable. The later position n + (f i).val is the permuted match, and n + i.val is the diagonal match.",
+      "dependencies": "Fin n supplies the common index set and finite sums. The position order ensures that every combined transition is defined within the chain.",
+      "hypotheses": "Both sums share the same initial mass and transition family satisfying the two probability antecedents.",
+      "nonvacuity": "At n = 2 the transposition is an admissible permutation, giving Eq. (7) on the four positions of the chain.",
+      "quantifiers": "The target quantifies over all Equiv.Perm (Fin n). Shifting indices by one identifies these permutations with every source bijection on {1,…,n}.",
+      "scope_and_credit": "The four paper authors state the arbitrary-length conjecture and report checks through n = 4. The registered finite-alphabet proposition uses the same direction for every n and bijection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper displays X_1 and Y_1 and addresses positive n. The manuscript explicitly identifies the zero case as a formal extension.",
+      "clause": "empty-sum-boundary",
+      "conclusion": "Both sums are zero and the inequality reduces to reflexivity for every admissible choice of the parameters.",
+      "definitions": "At this boundary the summation type is uninhabited, so neither sum evaluates a pair marginal or a composed transition.",
+      "dependencies": "The empty Finset sums yield zero independently of the values assigned to the transition family.",
+      "hypotheses": "The initial-mass antecedent remains part of the uniform statement. The constraint t + 1 < 0 has no instances.",
+      "nonvacuity": "Choose unit mass on a singleton first alphabet to satisfy the initial condition and witness the boundary case.",
+      "quantifiers": "The natural-number quantifier includes n = 0. The unique permutation of Fin 0 is within the target quantifier.",
+      "scope_and_credit": "The zero case is a boundary convention of the formal presentation. Positive-length credit belongs to the original Conjecture 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "696a21e426ea0852d728ca35652dface05493c7880b36cf007d66b2f782cfb3d",
+  "repository": "lean4human/L4H-20261209-195956-1E79-CapelaCeleriChavesModiClassicalMarkovMonogamy",
+  "reviewer_operation": "site-review-NWEKXkFbHj2uTuQRH2LeY7RfCZMVKwgaZEKzHm10NXo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean fragments account for all hypotheses and the conclusion of the registered finite-alphabet Eq. (6). Eq. (2) supplies the finite Markov factorization and Eqs. (3) and (5) supply the information convention. All lengths, permutations, position indices and the direction are covered. The separately identified n = 0 case has empty sums. The target concern is classical Conjecture 1 of arXiv:2108.11533v4.",
+  "source_digest": "b8efb2dd45c4600aec445b17420518237826abc850678321de78661397b5e1d8",
+  "target_id": "proposition"
+}

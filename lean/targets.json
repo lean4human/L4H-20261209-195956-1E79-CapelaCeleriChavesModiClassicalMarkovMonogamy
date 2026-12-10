@@ -24,6 +24,30 @@
           "value": "该不等式给出有限随机过程具有马尔可夫性的一项必要条件。在信道及其前后处理各阶段之间，按原顺序配对可在所有双射配对中使成对互信息之和最大。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero mass is permitted and contributes zero to the information sum. At n = 1 the identity permutation gives equality. At n = 0 both sums are empty.",
+        "correspondence": {
+          "conclusion": "The sum obtained by permuting the later-variable indices is at most the sum obtained by pairing each earlier variable with the later variable of the same index.",
+          "correspondence": "Represent each finite joint Markov law by its initial distribution and conditional transition rows. On null states choose any probability row. Conversely, the finite product of the rows and initial law satisfies the Markov property on positive histories and yields the same pair marginals.",
+          "definitions": "Eqs. (1)–(3) specify the joint law, one-step conditional Markov law and Shannon entropy. The target derives marginals from composed rows and computes Shannon information in nats.",
+          "hypotheses": "Each position has a finite alphabet. A single nonnegative normalized initial mass and the nonnegative unit-row-sum transitions within the first 2n positions specify the Markov process.",
+          "reviewer": "site-review-NWEKXkFbHj2uTuQRH2LeY7RfCZMVKwgaZEKzHm10NXo",
+          "scope": "The review covers the finite-alphabet reading for every positive n and all permutations, with the explicitly disclosed empty case at zero. The quantum analogue at Eq. (42) has its own statement.",
+          "source_statement": "Section II, Conjecture 1, Eq. (6) asks for the inequality for the chain X_n through X_1 through Y_1 to Y_n and every bijection at each positive length."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, permutations, natural-number recursion and Real.log. The separately pinned upstream theorem supplies a candidate proof for CI.",
+        "domains": "Positive chain lengths and arbitrary finite alphabets, varying by position, correspond to a natural-number length and a family of Fintype instances in the target.",
+        "evidence": {
+          "audit_sha256": "b84d78e2e775d662ae3429ea9bcc75f9834650de29347c46b8f8a6485ecd2bc3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "696a21e426ea0852d728ca35652dface05493c7880b36cf007d66b2f782cfb3d"
+        },
+        "nonvacuity": "At any length, take singleton alphabets and point-mass rows. At n = 2 the two-element index set admits the transposition of Eq. (7).",
+        "preparer": "site-publication-2a02cbcd76a7297d60b8c1bfb58d28ec8415a042",
+        "reviewer": "site-review-NWEKXkFbHj2uTuQRH2LeY7RfCZMVKwgaZEKzHm10NXo",
+        "source_sha256": "b8efb2dd45c4600aec445b17420518237826abc850678321de78661397b5e1d8",
+        "target_digest": "7e819bec4e15629660f29bf7daa59f8776e1e41daf6ba11f5097f4058a56b24f"
+      },
       "source": {
         "authors": [
           "Matheus Capela",
@@ -37,7 +61,7 @@
         "revision": "2a02cbcd76a7297d60b8c1bfb58d28ec8415a042",
         "sha256": "b8efb2dd45c4600aec445b17420518237826abc850678321de78661397b5e1d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7e819bec4e15629660f29bf7daa59f8776e1e41daf6ba11f5097f4058a56b24f"
     }
   }

@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and consider a classical Markov chain $X_n\\to\\cdots\\to X_1\\to Y_1\\to\\cdots\\to Y_n$ in which every variable takes values in a finite alphabet.",
+      "id": "chain-domain-and-order",
+      "lean_fragment": "  ∀ (n : ℕ) (α : ℕ → Type) [∀ t, Fintype (α t)]\n    (p : α 0 → ℝ) (k : ∀ t, α t → α (t + 1) → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use one nonnegative initial probability mass $p$ of total mass one",
+      "id": "initial-law",
+      "lean_fragment": "    (p : α 0 → ℝ) (k : ∀ t, α t → α (t + 1) → ℝ),\n    ((∀ a, 0 ≤ p a) ∧ ∑ a, p a = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one sequence of nonnegative transition matrices $k_t$ whose rows sum to one for every $t+1<2n$",
+      "id": "stochastic-transitions",
+      "lean_fragment": "    (∀ t, t + 1 < 2 * n → (∀ a b, 0 ≤ k t a b) ∧ ∀ a, ∑ b, k t a b = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s\\le t$, let $K_{s,t}$ be the product of the transitions from $s$ to $t$, with $K_{s,s}$ the identity.",
+      "id": "composed-transition",
+      "lean_fragment": "    (k : ∀ t, α t → α (t + 1) → ℝ) (s t : ℕ) (h : s ≤ t) : α s → α t → ℝ := by\n  classical\n  exact Nat.leRecOn (C := fun t => α s → α t → ℝ) h\n    (fun {t} u a b => ∑ c, u a c * k t c b) (fun a b => if a = b then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The marginal at $s$ is $p_s(x)=\\sum_z p(z)K_{0,s}(z,x)$, and the pair law at $s,t$ is $q_{s,t}(x,y)=p_s(x)K_{s,t}(x,y)$.",
+      "id": "marginal-and-pair-law",
+      "lean_fragment": "noncomputable def ClassicalMarkovMonogamy.mixture {ι κ : Type*} [Fintype ι]\n    (w : ι → ℝ) (q : ι → κ → ℝ) (j : κ) : ℝ :=\n  ∑ i, w i * q i j\n\n/-- Joint law of the starting state and the destination of a transition. -/\ndef ClassicalMarkovMonogamy.mixtureJoint {ι κ : Type*}\n    (w : ι → ℝ) (q : ι → κ → ℝ) (z : ι × κ) : ℝ :=\n  w z.1 * q z.1 z.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $I(U:V)=H(U)+H(V)-H(U,V)$ is Shannon mutual information for the pair marginal of the common chain law.",
+      "id": "shannon-mutual-information",
+      "lean_fragment": "noncomputable def ClassicalMarkovMonogamy.mutualInformation {ι κ : Type*}\n    [Fintype ι] [Fintype κ] (p : ι × κ → ℝ) : ℝ :=\n  ∑ z, p z * Real.log (p z / ((∑ j, p (z.1, j)) * (∑ i, p (i, z.2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every bijection $f:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$, prove that\n$$\\sum_{i=1}^n I(X_i:Y_i)\\ge \\sum_{i=1}^n I(X_i:Y_{f(i)}).$$",
+      "id": "all-bijections-and-inequality",
+      "lean_fragment": "    ∀ f : Equiv.Perm (Fin n),\n      (∑ i : Fin n, mutualInformation\n        (mixtureJoint\n          (mixture p (composedTransition k 0 (n - 1 - i.val) (Nat.zero_le _)))\n          (composedTransition k (n - 1 - i.val) (n + (f i).val) (by omega)))) ≤\n      ∑ i : Fin n, mutualInformation\n        (mixtureJoint\n          (mixture p (composedTransition k 0 (n - 1 - i.val) (Nat.zero_le _)))\n          (composedTransition k (n - 1 - i.val) (n + i.val) (by omega)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also includes $n=0$, with both sums empty.",
+      "id": "empty-sum-boundary",
+      "lean_fragment": "/-- The finite-alphabet reading of Conjecture 1, with the empty-sum case at n = 0. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (α : ℕ → Type) [∀ t, Fintype (α t)]\n    (p : α 0 → ℝ) (k : ∀ t, α t → α (t + 1) → ℝ),\n    ((∀ a, 0 ≤ p a) ∧ ∑ a, p a = 1) →\n    (∀ t, t + 1 < 2 * n → (∀ a b, 0 ≤ k t a b) ∧ ∀ a, ∑ b, k t a b = 1) →\n    ∀ f : Equiv.Perm (Fin n),\n      (∑ i : Fin n, mutualInformation",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a02cbcd76a7297d60b8c1bfb58d28ec8415a042",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition covers arbitrary chain lengths, finite alphabets varying by position, and all bijections. It constructs each pair marginal from a common initial law and the intervening transitions, then compares their mutual information in nats.",
+      "credit": "Matheus Capela, Lucas C. Céleri, Rafael Chaves and Kavan Modi state Conjecture 1, describe it as a generalization of their 2020 conjecture, and report checks through four pairs in arXiv:2108.11533v4. The fixed TrureTuring result proves the finite-alphabet proposition at every length.",
+      "motivation": "For a finite Markov process, the inequality bounds the mutual information obtained by every reassignment of earlier variables to later variables by the total for the matching indices. A strict violation therefore rules out the assumed common Markov chain.",
+      "statement": "Let $n\\ge 1$ and consider a classical Markov chain $X_n\\to\\cdots\\to X_1\\to Y_1\\to\\cdots\\to Y_n$ in which every variable takes values in a finite alphabet. For every bijection $f:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$, prove that\n$$\\sum_{i=1}^n I(X_i:Y_i)\\ge \\sum_{i=1}^n I(X_i:Y_{f(i)}).$$\nHere $I(U:V)=H(U)+H(V)-H(U,V)$ is Shannon mutual information for the pair marginal of the common chain law. The Lean target also includes $n=0$, with both sums empty.",
+      "title": "Classical Markov monogamy inequalities for finite alphabets (Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标允许任意链长、随位置变化的有限字母表和任意双射。所有二元边缘由同一初始分布与相应的复合转移导出，互信息采用自然对数。",
+      "credit": "Capela、Céleri、Chaves 和 Modi 在 arXiv:2108.11533v4 第二节提出猜想 1，称它推广了其 2020 年的猜想，并记载了至多四对变量的核对。固定版本的 TrureTuring 声明证明所有长度的有限字母表命题。",
+      "motivation": "经典有限马尔可夫链在对应编号配对时取得成对互信息总和的最大值。若某个置换严格超过对应编号配对的总和，则该联合过程不满足所设马尔可夫条件。",
+      "statement": "设 $n\\ge 1$，考虑经典马尔可夫链 $X_n\\to\\cdots\\to X_1\\to Y_1\\to\\cdots\\to Y_n$，其中每个变量都取值于某个有限字母表。证明对任意双射 $f:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$，都有\n$$\\sum_{i=1}^n I(X_i:Y_i)\\ge \\sum_{i=1}^n I(X_i:Y_{f(i)}).$$\n这里 $I(U:V)=H(U)+H(V)-H(U,V)$ 是同一条链的二元边缘分布的香农互信息。Lean 目标也包含 $n=0$ 的情形，此时两边都是空和。",
+      "title": "有限字母表上的经典马尔可夫单配性不等式（猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-195956-1E79-CapelaCeleriChavesModiClassicalMarkovMonogamy",
+  "review_scope": {
+    "boundary_cases": "Zero mass is permitted and contributes zero to the information sum. At n = 1 the identity permutation gives equality. At n = 0 both sums are empty.",
+    "correspondence": {
+      "conclusion": "The sum obtained by permuting the later-variable indices is at most the sum obtained by pairing each earlier variable with the later variable of the same index.",
+      "correspondence": "Represent each finite joint Markov law by its initial distribution and conditional transition rows. On null states choose any probability row. Conversely, the finite product of the rows and initial law satisfies the Markov property on positive histories and yields the same pair marginals.",
+      "definitions": "Eqs. (1)–(3) specify the joint law, one-step conditional Markov law and Shannon entropy. The target derives marginals from composed rows and computes Shannon information in nats.",
+      "hypotheses": "Each position has a finite alphabet. A single nonnegative normalized initial mass and the nonnegative unit-row-sum transitions within the first 2n positions specify the Markov process.",
+      "reviewer": "site-review-NWEKXkFbHj2uTuQRH2LeY7RfCZMVKwgaZEKzHm10NXo",
+      "scope": "The review covers the finite-alphabet reading for every positive n and all permutations, with the explicitly disclosed empty case at zero. The quantum analogue at Eq. (42) has its own statement.",
+      "source_statement": "Section II, Conjecture 1, Eq. (6) asks for the inequality for the chain X_n through X_1 through Y_1 to Y_n and every bijection at each positive length."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, permutations, natural-number recursion and Real.log. The separately pinned upstream theorem supplies a candidate proof for CI.",
+    "domains": "Positive chain lengths and arbitrary finite alphabets, varying by position, correspond to a natural-number length and a family of Fintype instances in the target.",
+    "nonvacuity": "At any length, take singleton alphabets and point-mass rows. At n = 2 the two-element index set admits the transposition of Eq. (7).",
+    "preparer": "site-publication-2a02cbcd76a7297d60b8c1bfb58d28ec8415a042",
+    "reviewer": "site-review-NWEKXkFbHj2uTuQRH2LeY7RfCZMVKwgaZEKzHm10NXo",
+    "source_sha256": "b8efb2dd45c4600aec445b17420518237826abc850678321de78661397b5e1d8",
+    "target_digest": "7e819bec4e15629660f29bf7daa59f8776e1e41daf6ba11f5097f4058a56b24f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matheus Capela",
+      "Lucas C. Céleri",
+      "Rafael Chaves",
+      "Kavan Modi"
+    ],
+    "locator": "Section II, PDF p. 2, Conjecture 1 and equation (6). Equation (2) gives the Markov condition, and the paragraph after equation (6) reports checks through n = 4.",
+    "path": "README.md",
+    "prior_credit": "Capela, Céleri, Chaves and Modi state the conjecture and report checks through n = 4 in the cited version. They describe it as a generalization of the conjecture in their 2020 paper, cited there as reference [11]. The fixed TrureTuring theorem proves the finite-alphabet statement for arbitrary chain length and permutation.",
+    "revision": "2a02cbcd76a7297d60b8c1bfb58d28ec8415a042",
+    "sha256": "b8efb2dd45c4600aec445b17420518237826abc850678321de78661397b5e1d8"
+  },
+  "source_digest": "b8efb2dd45c4600aec445b17420518237826abc850678321de78661397b5e1d8",
+  "sources": {
+    "README.md": {
+      "sha256": "b8efb2dd45c4600aec445b17420518237826abc850678321de78661397b5e1d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Product of the successive transition matrices from position s to position t. -/\nnoncomputable def ClassicalMarkovMonogamy.composedTransition\n    {α : ℕ → Type*} [∀ t, Fintype (α t)]\n    (k : ∀ t, α t → α (t + 1) → ℝ) (s t : ℕ) (h : s ≤ t) : α s → α t → ℝ := by\n  classical\n  exact Nat.leRecOn (C := fun t => α s → α t → ℝ) h\n    (fun {t} u a b => ∑ c, u a c * k t c b) (fun a b => if a = b then 1 else 0)\n\n/-- The law at the destination of a transition. -/\nnoncomputable def ClassicalMarkovMonogamy.mixture {ι κ : Type*} [Fintype ι]\n    (w : ι → ℝ) (q : ι → κ → ℝ) (j : κ) : ℝ :=\n  ∑ i, w i * q i j\n\n/-- Joint law of the starting state and the destination of a transition. -/\ndef ClassicalMarkovMonogamy.mixtureJoint {ι κ : Type*}\n    (w : ι → ℝ) (q : ι → κ → ℝ) (z : ι × κ) : ℝ :=\n  w z.1 * q z.1 z.2\n\n/-- Mutual information in nats of a finite joint probability mass. -/\nnoncomputable def ClassicalMarkovMonogamy.mutualInformation {ι κ : Type*}\n    [Fintype ι] [Fintype κ] (p : ι × κ → ℝ) : ℝ :=\n  ∑ z, p z * Real.log (p z / ((∑ j, p (z.1, j)) * (∑ i, p (i, z.2))))\n\nopen ClassicalMarkovMonogamy\n\n/-- The finite-alphabet reading of Conjecture 1, with the empty-sum case at n = 0. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (α : ℕ → Type) [∀ t, Fintype (α t)]\n    (p : α 0 → ℝ) (k : ∀ t, α t → α (t + 1) → ℝ),\n    ((∀ a, 0 ≤ p a) ∧ ∑ a, p a = 1) →\n    (∀ t, t + 1 < 2 * n → (∀ a b, 0 ≤ k t a b) ∧ ∀ a, ∑ b, k t a b = 1) →\n    ∀ f : Equiv.Perm (Fin n),\n      (∑ i : Fin n, mutualInformation\n        (mixtureJoint\n          (mixture p (composedTransition k 0 (n - 1 - i.val) (Nat.zero_le _)))\n          (composedTransition k (n - 1 - i.val) (n + (f i).val) (by omega)))) ≤\n      ∑ i : Fin n, mutualInformation\n        (mixtureJoint\n          (mixture p (composedTransition k 0 (n - 1 - i.val) (Nat.zero_le _)))\n          (composedTransition k (n - 1 - i.val) (n + i.val) (by omega)))\n",
+    "state": "preparing",
+    "target_digest": "7e819bec4e15629660f29bf7daa59f8776e1e41daf6ba11f5097f4058a56b24f"
+  },
+  "target_id": "proposition"
+}
